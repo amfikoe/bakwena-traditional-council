@@ -1,41 +1,38 @@
-# Bakwena Traditional Council - cleaned Maven project
+# Newly app
 
-This repository contains a cleaned and simplified Java Swing application (Maven) for the Bakwena Traditional Council. It uses JDBC (MySQL) with PreparedStatements and safe resource handling.
+A native-feeling Expo (React Native) app built with the newly design system:
+**HeroUI Native** components, **Uniwind** (Tailwind v4) styling, a locked **design
+token** set, and **Zustand + MMKV** for local-first state.
 
-Database setup (example SQL):
+## Get started
 
-CREATE DATABASE IF NOT EXISTS bakwena;
-USE bakwena;
+```bash
+bun install
+bun run ios       # or: bun run android / bun run web
+```
 
-CREATE TABLE IF NOT EXISTS admin (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  Username VARCHAR(100) NOT NULL,
-  Password VARCHAR(100) NOT NULL,
-  User_Type VARCHAR(20) NOT NULL
-);
+## Where things live
 
-INSERT INTO admin (Username, Password, User_Type) VALUES ('admin','admin123','ADMIN'),('user1','user123','USER');
+```
+src/
+├── app/              Expo Router routes — every .tsx here is a screen
+├── components/       Scaffold primitives (Section, Card, ListRow, Segmented, …)
+├── features/<f>/     Domain modules: components/ hooks/ store/ utils/ types/
+├── hooks/            Cross-feature hooks
+├── lib/              motion.ts · confirm.ts · storage.ts · cn.ts
+└── constants/        theme.ts (native fallback palette)
+design/               DESIGN.md + dials.json — the locked visual identity
+```
 
-CREATE TABLE IF NOT EXISTS members (
-  Member_id INT AUTO_INCREMENT PRIMARY KEY,
-  Doc_No VARCHAR(100),
-  Ref_No VARCHAR(100),
-  Allocation_Date VARCHAR(100),
-  Last_Name VARCHAR(100),
-  First_Name VARCHAR(100),
-  Identity_No VARCHAR(100),
-  Gender VARCHAR(20),
-  P_Address VARCHAR(255),
-  C_Details VARCHAR(255),
-  M_Status VARCHAR(50),
-  Kgoro VARCHAR(100),
-  Village VARCHAR(100),
-  Section VARCHAR(100),
-  Extension VARCHAR(100),
-  Stand_No VARCHAR(100),
-  Stand_Size VARCHAR(50),
-  F_Name1 VARCHAR(100),
-  ID_No1 VARCHAR(100),
-  Relationship1 VARCHAR(100)
-  -- expand columns as needed
-);
+The app's look is driven by the tokens in `src/global.css` and the dials in
+`design/dials.json` — change the look by editing tokens, never one screen at a time.
+
+## Checks
+
+```bash
+bun run typecheck     # TypeScript
+bun run lint:slop     # design-system lint (tokens only, primitives, motion rules)
+```
+
+Newly's agent brings its own coding rules. Add notes of your own for it in `AGENTS.md`,
+below the Newly note.
